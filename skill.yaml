@@ -1,0 +1,39 @@
+name: skill-navigation-memory
+version: 0.1.0
+mode: local_plugin
+entrypoint: src.skill_navigation_memory.main:Skill
+core_api: ">=1.0,<2.0"
+capabilities:
+  - id: memory_knowledge.save_navigation_destination
+    description: Persist a named navigation destination.
+    input_schema:
+      type: object
+    output_schema:
+      type: object
+    risk_level: low
+    confirmation_required: false
+    retry_policy: bounded_backoff
+    observability_events:
+      - memory_knowledge.save_navigation_destination
+  - id: memory_knowledge.save_preferred_site
+    description: Persist a preferred site mapping.
+    input_schema:
+      type: object
+    output_schema:
+      type: object
+    risk_level: low
+    confirmation_required: false
+    retry_policy: bounded_backoff
+    observability_events:
+      - memory_knowledge.save_preferred_site
+permissions:
+  read_memory: true
+  write_memory: true
+  internet_access: false
+  file_write: true
+  external_actions: false
+healthcheck:
+  kind: python
+  target: src.skill_navigation_memory.main:healthcheck
+timeout_ms: 60000
+enabled_by_default: true
